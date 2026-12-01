@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import BarChart from "../components/bar-chart";
 import CloudCleanup from "../components/cloud-cleanup";
 import Heatmap from "../components/heatmap";
@@ -9,29 +9,44 @@ import ScatterPlot from "../components/scatter-plot";
 import SecurityAndCompliance from "../components/security-and-compliance";
 import Header from "../components/header";
 import Footer from "../components/footer";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/utils/supabase/client";
+import { SignOut } from "@supabase/supabase-js";
+import { User } from "@supabase/supabase-js";
+
+const supabase = createClient();
 
 export default function Dashboard() {
-  /*
-    this page requires the user to be logged in. if they are not logged in, redirect them to the landing page.
-    this page should also contain login data and signing out functionality. pass the sign in data and log out function
-    to the header so the user can log out and have their username displayed.
-    */
+  const router = useRouter();
+  const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
-    const loginCheck = () => {
-      //handle check here to see if user is logged in. if not, redirect.
+    const loginCheck = async () => {
+      const { data, error } = await supabase.auth.getUser();
+      if (!data.user) {
+        console.log("User is not signed in");
+        router.push("/");
+      } else setUser(data.user);
+
+      if (error) {
+        console.log("Error checking user:", error);
+      }
     };
 
     loginCheck();
   }, []);
+
+  const handleSignOut = async () => {
+    const { error } = await supabase.auth.signOut();
+
+    window.location.reload();
+  };
   return (
     <div className="min-w-screen min-h-screen bg-gray-200 text-black">
       <header className="w-full h-16 fixed top-0">
         <Header
-          username="username here"
-          signOutClicked={() => {
-            /*handle signing out*/
-          }}
+          username={user ? user.user_metadata.display_name : "?"}
+          signOutClicked={handleSignOut}
         />
       </header>
       <main className="w-full h-full flex items-center justify-center pt-16">

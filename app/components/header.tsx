@@ -1,5 +1,5 @@
 interface Props {
-  username: string;
+  username: string | undefined;
   signOutClicked: () => void;
 }
 
