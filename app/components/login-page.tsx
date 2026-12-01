@@ -54,6 +54,12 @@ export default function LoginPage() {
     checkUser();
   };
 
+  const signInWithGoogle = async () => {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+    });
+  };
+
   const [state, setState] = useState("login");
   return (
     <div className="w-full h-full flex items-center justify-center">
@@ -103,7 +109,7 @@ export default function LoginPage() {
             <div className="flex flex-row gap-1">
               <button
                 className="bg-blue-600 w-full rounded-md flex text-white items-center justify-center py-2 px-4 hover:cursor-pointer"
-                type="submit"
+                onClick={signInWithGoogle}
               >
                 Sign in with Google
               </button>

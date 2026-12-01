@@ -26,7 +26,10 @@ export default function Dashboard() {
       if (!data.user) {
         console.log("User is not signed in");
         router.push("/");
-      } else setUser(data.user);
+      } else {
+        setUser(data.user);
+        console.log(data);
+      }
 
       if (error) {
         console.log("Error checking user:", error);
@@ -45,7 +48,11 @@ export default function Dashboard() {
     <div className="min-w-screen min-h-screen bg-gray-200 text-black">
       <header className="w-full h-16 fixed top-0">
         <Header
-          username={user ? user.user_metadata.display_name : "?"}
+          username={
+            user
+              ? user.user_metadata.display_name || user.user_metadata.full_name
+              : "?"
+          }
           signOutClicked={handleSignOut}
         />
       </header>
