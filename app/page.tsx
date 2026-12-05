@@ -15,8 +15,8 @@ import SecurityAndCompliance from "./components/security-and-compliance";
 import { nutritionData } from "./data/nutrition-data";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ??
-  "http://localhost:7071/api";
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  "https://cloudphase3functionapp-h0cnbnb3aecze2gu.canadacentral-01.azurewebsites.net/api";
 
 interface Recipe {
   name: string;
