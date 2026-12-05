@@ -6,6 +6,7 @@ export type NutritionData = {
   recipes: number;
 };
 
+// #for testing purposes, we can use this data to populate the charts and graphs in the dashboard.
 export const nutritionData: NutritionData[] = [
   {
     diet: "DASH",
